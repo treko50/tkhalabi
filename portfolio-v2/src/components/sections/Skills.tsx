@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Code, Database, Layout, Server, Cloud, GitBranch, TestTube, Package } from 'lucide-react';
+import { Code, Database, Layout, Server, Cloud, GitBranch, TestTube, Package, type LucideIcon } from 'lucide-react';
 
 interface Skill {
   name: string;
   proficiency: 'expert' | 'advanced' | 'intermediate';
-  icon: any;
+  icon: LucideIcon;
 }
 
 interface SkillCategory {
