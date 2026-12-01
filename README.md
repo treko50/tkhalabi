@@ -4,7 +4,7 @@ Personal portfolio website showcasing my professional experience, projects, and 
 
 Built with React, TypeScript, and Vite.
 
-**Live Site:** [https://tkhalabi.github.io](https://tkhalabi.github.io)
+**Live Site:** [https://treko50.github.io/tkhalabi/](https://treko50.github.io/tkhalabi/)
 
 ## Development
 

@@ -29,7 +29,7 @@ export default function Contact() {
   // Phone validation (if provided)
   const validatePhone = (phone: string): boolean => {
     if (!phone) return true; // Phone is optional
-    const phoneRegex = /^[\d\s\-\+\(\)]+$/;
+    const phoneRegex = /^[\d\s\-+()]+$/;
     return phoneRegex.test(phone) && phone.replace(/\D/g, '').length >= 10;
   };
 

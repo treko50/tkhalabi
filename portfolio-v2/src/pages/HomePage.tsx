@@ -1,8 +1,8 @@
 import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useRef } from 'react';
-import { Github, Linkedin, Mail, Download, Code2, Rocket, Users, Zap } from 'lucide-react';
-import Scene3D from '../components/3d/Scene3D';
+import { Github, Linkedin, Mail, Download, Code2, Brain, Users, Gauge } from 'lucide-react';
+import Background3D from '../components/3d/Background3D';
 
 const highlights = [
   {
@@ -11,19 +11,19 @@ const highlights = [
     description: 'Building scalable web applications with modern technologies',
   },
   {
-    icon: Rocket,
-    title: 'Innovation Focused',
-    description: 'Always exploring cutting-edge solutions and best practices',
+    icon: Brain,
+    title: 'AI Engineering',
+    description: 'Context engineering, agent memory, RAG, and multi-agent orchestration',
+  },
+  {
+    icon: Gauge,
+    title: 'Cost-Aware AI',
+    description: 'Optimizing AI workflows for performance and cost, connected to real tools via MCP and APIs',
   },
   {
     icon: Users,
-    title: 'Team Player',
-    description: 'Collaborative mindset with excellent communication skills',
-  },
-  {
-    icon: Zap,
-    title: 'Fast Learner',
-    description: 'Quick to adapt to new technologies and frameworks',
+    title: 'Mentor',
+    description: 'Trained junior developers on security, app development, and AI engineering practices',
   },
 ];
 
@@ -34,7 +34,7 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen">
       {/* 3D Background */}
-      <Scene3D />
+      <Background3D />
 
       {/* Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white dark:via-dark-900/50 dark:to-dark-900" />
@@ -93,19 +93,19 @@ export default function HomePage() {
 
               <div className="space-y-4 text-lg text-dark-600 dark:text-dark-300 mb-8">
                 <p>
-                  Hey there! I'm a passionate software engineer with 6+ years of experience building
-                  scalable identity verification solutions and enterprise applications. I specialize in
-                  full-stack development with Java Spring Framework, React.js, and cloud-native architectures.
+                  I'm a Senior Full Stack Engineer with 6+ years of experience building secure, scalable
+                  applications, now focused on AI engineering: context engineering, agent memory, RAG, and
+                  multi-agent systems.
                 </p>
                 <p>
-                  Currently, I'm a Senior Full Stack Engineer at ID Dataweb, where I design secure RESTful APIs,
-                  develop responsive user interfaces, and deploy microservices on Amazon EKS. I'm driven by
-                  solving complex problems and creating software that makes a real impact.
+                  At ID Dataweb I build identity verification solutions with Java Spring, React.js, and
+                  microservices on Amazon EKS, and I apply AI engineering with a focus on optimization and
+                  cost efficiency, connecting our external tools through MCP and APIs.
                 </p>
                 <p>
-                  When I'm not coding, you'll find me exploring new technologies, contributing to open-source
-                  projects, or working on my mobile app development side projects like the Slackr study group
-                  application.
+                  Through my company, TKH Studios, a three-person team building web and mobile apps, I
+                  designed orchestrator and sub-agent architectures, custom agents, and automation pipelines,
+                  and spent months training junior developers in security, app development, and AI engineering.
                 </p>
               </div>
 
