@@ -2,7 +2,7 @@ import { motion, useInView } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useRef } from 'react';
 import { Github, Linkedin, Mail, Download, Code2, Rocket, Users, Zap } from 'lucide-react';
-import Scene3D from '../components/3d/Scene3D';
+import Background3D from '../components/3d/Background3D';
 
 const highlights = [
   {
@@ -34,7 +34,7 @@ export default function HomePage() {
   return (
     <div className="relative min-h-screen">
       {/* 3D Background */}
-      <Scene3D />
+      <Background3D />
 
       {/* Gradient Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white dark:via-dark-900/50 dark:to-dark-900" />

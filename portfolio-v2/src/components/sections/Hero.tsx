@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, Download, ArrowDown } from 'lucide-react';
-import Scene3D from '../3d/Scene3D';
+import Background3D from '../3d/Background3D';
 
 export default function Hero() {
   const containerVariants = {
@@ -30,7 +30,7 @@ export default function Hero() {
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* 3D Background */}
-      <Scene3D />
+      <Background3D />
 
       {/* Content */}
       <motion.div
