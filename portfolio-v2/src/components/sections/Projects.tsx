@@ -1,35 +1,39 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
 
 interface Project {
   title: string;
   description: string;
   tech: string[];
-  image: string;
+  image?: string;
   github?: string;
   demo?: string;
-  category: string;
 }
 
-const projects: Project[] = [
+const featuredProjects: Project[] = [
   {
-    title: 'Slackr',
-    description: 'A comprehensive study group application designed for students to collaborate, share resources, and organize study sessions. Built with modern mobile technologies.',
-    tech: ['Kotlin', 'React Native', 'Firebase', 'Android'],
-    image: 'assets/img/portfolio/slackr_logo.png',
-    github: 'https://github.com/treko50/slackr',
-    demo: 'projects/slackr/slackr.html',
-    category: 'Mobile',
+    title: 'AMF Fitness Platform',
+    description: 'Fitness SaaS platform for trainers and clients: workout logging, a program and template builder, metrics, nutrition, and real-time chat, with role-based access for clients, trainers, and admins. A monorepo with a React web app and an Expo iOS/Android app sharing one TypeScript business-logic package, backed by a Spring Boot REST and WebSocket API.',
+    tech: ['React 19', 'TypeScript', 'Expo / React Native', 'Spring Boot', 'PostgreSQL', 'WebSocket', 'Stripe', 'Clerk', 'Cloudflare R2'],
   },
+  {
+    title: 'TKH Publishing',
+    description: 'Professional website for TKH Publishing, a publisher of premium puzzle books. Built with the Next.js 14 App Router and Tailwind CSS.',
+    tech: ['Next.js 14', 'React', 'Tailwind CSS'],
+    github: 'https://github.com/treko50/tkhpublishing',
+    demo: 'https://tkhpublishing.com',
+  },
+];
+
+const earlierProjects: Project[] = [
   {
     title: 'Hoops',
     description: 'JavaScript-based application using Node.js that parses basketball websites, collects player statistics, and generates comprehensive player cards and ratings.',
     tech: ['Node.js', 'JavaScript', 'Firebase', 'Web Scraping'],
     image: 'assets/img/portfolio/Hoops.png',
     github: 'https://github.com/treko50/hoops1',
-    category: 'Full Stack',
   },
   {
     title: 'Uber Clone',
@@ -37,20 +41,87 @@ const projects: Project[] = [
     tech: ['React Native', 'Redux', 'Google Maps API', 'TypeScript'],
     image: 'assets/img/portfolio/Uber.png',
     github: 'https://github.com/treko50/reactApp',
-    category: 'Mobile',
   },
 ];
 
-const categories = ['All', 'Mobile', 'Full Stack'];
+function ProjectCard({ project, delay, isInView }: { project: Project; delay: number; isInView: boolean }) {
+  return (
+    <motion.div
+      initial={{ y: 50, opacity: 0 }}
+      animate={isInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
+      transition={{ duration: 0.6, delay }}
+      className="group relative glass rounded-2xl overflow-hidden hover:neon-glow transition-all"
+    >
+      {/* Project Image */}
+      <div className="relative h-64 overflow-hidden">
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary-600 to-accent-600 transition-transform duration-500 group-hover:scale-110">
+            <span className="text-3xl font-display font-bold text-white">{project.title}</span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent opacity-60" />
+      </div>
+
+      {/* Project Content */}
+      <div className="p-6">
+        <h3 className="text-2xl font-display font-bold mb-2 group-hover:gradient-text transition-all">
+          {project.title}
+        </h3>
+        <p className="text-dark-600 dark:text-dark-300 mb-4">
+          {project.description}
+        </p>
+
+        {/* Tech Stack */}
+        <div className="flex flex-wrap gap-2 mb-4">
+          {project.tech.map((tech) => (
+            <span
+              key={tech}
+              className="px-3 py-1 text-sm rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Links */}
+        <div className="flex gap-4">
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-dark-600 dark:text-dark-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors"
+            >
+              <Github className="w-5 h-5" />
+              <span>Code</span>
+            </a>
+          )}
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-dark-600 dark:text-dark-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors"
+            >
+              <ExternalLink className="w-5 h-5" />
+              <span>Live</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
-  const filteredProjects = selectedCategory === 'All'
-    ? projects
-    : projects.filter(p => p.category === selectedCategory);
 
   return (
     <section id="projects" className="section-padding">
@@ -72,100 +143,24 @@ export default function Projects() {
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-accent-500 mx-auto rounded-full mb-8" />
             <p className="text-xl text-dark-600 dark:text-dark-300 max-w-2xl mx-auto">
-              Some of my recent work showcasing my skills across different technologies
+              Recent work across full stack and AI engineering
             </p>
           </motion.div>
 
-          {/* Category Filter */}
-          <motion.div
-            className="flex flex-wrap justify-center gap-4 mb-12"
-            initial={{ y: 30, opacity: 0 }}
-            animate={isInView ? { y: 0, opacity: 1 } : { y: 30, opacity: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-3 rounded-full font-medium transition-all ${
-                  selectedCategory === category
-                    ? 'bg-gradient-to-r from-primary-500 to-primary-600 text-white shadow-lg'
-                    : 'glass hover:neon-glow'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </motion.div>
-
-          {/* Projects Grid */}
+          {/* Featured */}
           <div className="grid md:grid-cols-2 gap-8">
-            {filteredProjects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial={{ y: 50, opacity: 0 }}
-                animate={isInView ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-                className="group relative glass rounded-2xl overflow-hidden hover:neon-glow transition-all"
-              >
-                {/* Project Image */}
-                <div className="relative h-64 overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent opacity-60" />
-                </div>
+            {featuredProjects.map((project, index) => (
+              <ProjectCard key={project.title} project={project} delay={0.3 + index * 0.1} isInView={isInView} />
+            ))}
+          </div>
 
-                {/* Project Content */}
-                <div className="p-6">
-                  <h3 className="text-2xl font-display font-bold mb-2 group-hover:gradient-text transition-all">
-                    {project.title}
-                  </h3>
-                  <p className="text-dark-600 dark:text-dark-300 mb-4">
-                    {project.description}
-                  </p>
-
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 text-sm rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Links */}
-                  <div className="flex gap-4">
-                    {project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-dark-600 dark:text-dark-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors"
-                      >
-                        <Github className="w-5 h-5" />
-                        <span>Code</span>
-                      </a>
-                    )}
-                    {project.demo && (
-                      <a
-                        href={project.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-dark-600 dark:text-dark-300 hover:text-primary-500 dark:hover:text-primary-400 transition-colors"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                        <span>Demo</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
+          {/* Earlier work */}
+          <h3 className="text-2xl font-display font-bold mt-20 mb-8 text-center">
+            Earlier <span className="gradient-text">Work</span>
+          </h3>
+          <div className="grid md:grid-cols-2 gap-8">
+            {earlierProjects.map((project, index) => (
+              <ProjectCard key={project.title} project={project} delay={0.5 + index * 0.1} isInView={isInView} />
             ))}
           </div>
         </motion.div>

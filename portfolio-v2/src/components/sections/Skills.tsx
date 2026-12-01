@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Code, Database, Layout, Server, Cloud, GitBranch, TestTube, Package, type LucideIcon } from 'lucide-react';
+import { Code, Database, Layout, Server, Cloud, GitBranch, TestTube, Package, Brain, Bot, Workflow, Network, Plug, Gauge, FlaskConical, type LucideIcon } from 'lucide-react';
 
 interface Skill {
   name: string;
-  proficiency: 'expert' | 'advanced' | 'intermediate';
+  proficiency?: 'expert' | 'advanced' | 'intermediate';
   icon: LucideIcon;
 }
 
@@ -17,11 +17,26 @@ interface SkillCategory {
 
 const skillCategories: SkillCategory[] = [
   {
+    title: 'AI Engineering',
+    color: 'from-accent-500 to-primary-500',
+    skills: [
+      { name: 'LLM Applications', icon: Bot },
+      { name: 'Context Engineering', icon: Brain },
+      { name: 'Agent Memory Optimization', icon: Brain },
+      { name: 'RAG Pipelines', icon: Database },
+      { name: 'Orchestrator & Sub-Agent Architectures', icon: Network },
+      { name: 'Custom Agents & Automation Pipelines', icon: Workflow },
+      { name: 'MCP & API Tool Integrations', icon: Plug },
+      { name: 'AI Cost & Performance Optimization', icon: Gauge },
+      { name: 'Evals', icon: FlaskConical },
+    ],
+  },
+  {
     title: 'Frontend Development',
     color: 'from-primary-500 to-primary-600',
     skills: [
-      { name: 'Angular', proficiency: 'expert', icon: Layout },
-      { name: 'React', proficiency: 'advanced', icon: Layout },
+      { name: 'React', proficiency: 'expert', icon: Layout },
+      { name: 'Angular', proficiency: 'advanced', icon: Layout },
       { name: 'TypeScript', proficiency: 'expert', icon: Code },
       { name: 'JavaScript', proficiency: 'expert', icon: Code },
       { name: 'HTML/CSS/JSP', proficiency: 'expert', icon: Layout },
@@ -96,7 +111,7 @@ export default function Skills() {
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-accent-500 mx-auto rounded-full" />
             <p className="mt-6 text-dark-600 dark:text-dark-300 max-w-2xl mx-auto">
-              Comprehensive skill set across full-stack development, databases, and cloud infrastructure
+              AI engineering on top of a senior full stack foundation: frontend, backend, data, and cloud
             </p>
           </motion.div>
 
@@ -134,12 +149,14 @@ export default function Skills() {
                           <Icon className="w-5 h-5 text-primary-500" />
                           <span className="font-medium">{skill.name}</span>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <span className={`w-2 h-2 rounded-full ${getProficiencyColor(skill.proficiency)}`} />
-                          <span className="text-xs text-dark-500 dark:text-dark-400 capitalize">
-                            {skill.proficiency}
-                          </span>
-                        </div>
+                        {skill.proficiency && (
+                          <div className="flex items-center gap-2">
+                            <span className={`w-2 h-2 rounded-full ${getProficiencyColor(skill.proficiency)}`} />
+                            <span className="text-xs text-dark-500 dark:text-dark-400 capitalize">
+                              {skill.proficiency}
+                            </span>
+                          </div>
+                        )}
                       </motion.div>
                     );
                   })}

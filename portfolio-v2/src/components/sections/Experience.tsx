@@ -7,7 +7,7 @@ interface ExperienceItem {
   role: string;
   period: string;
   description: string[];
-  logo: string;
+  logo?: string;
   type: 'work' | 'education';
 }
 
@@ -21,9 +21,23 @@ const experiences: ExperienceItem[] = [
       'Design and implement RESTful APIs using Java Spring Framework with emphasis on security and performance',
       'Develop dynamic, responsive user interfaces with React.js ensuring optimal user experience',
       'Deploy and manage microservices on Amazon EKS for robust containerized applications',
+      'Apply AI engineering practices with a focus on optimization and cost efficiency',
+      'Connect AI workflows to our external tools through MCP connections and APIs',
       'Collaborate with cross-functional teams to deliver high-quality software solutions',
     ],
     logo: 'assets/img/experience/iddataweb.jpg',
+    type: 'work',
+  },
+  {
+    company: 'TKH Studios',
+    role: 'Owner & Head Engineer',
+    period: 'Jan 2026 - Present',
+    description: [
+      'Run a company of three employees building web and mobile applications',
+      'Established engineering practices across security, CRUD application design, and web and mobile development',
+      'Built AI systems including agent memory optimization, orchestrator and multi sub-agent architectures, custom agents, and automation pipelines',
+      'Spent months training junior developers on these practices while shipping applications together',
+    ],
     type: 'work',
   },
   {
@@ -123,11 +137,20 @@ export default function Experience() {
                 {/* Content Card - Improved styling */}
                 <div className="glass p-6 rounded-2xl hover-glow transition-all hover:scale-[1.02]">
                   <div className="flex items-start gap-4 mb-4">
-                    <img
-                      src={exp.logo}
-                      alt={exp.company}
-                      className="w-14 h-14 rounded-xl object-cover ring-2 ring-primary-500/20 hover:ring-primary-500 transition-all"
-                    />
+                    {exp.logo ? (
+                      <img
+                        src={exp.logo}
+                        alt={exp.company}
+                        className="w-14 h-14 rounded-xl object-cover ring-2 ring-primary-500/20 hover:ring-primary-500 transition-all"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden="true"
+                        className="w-14 h-14 flex-shrink-0 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white font-display font-bold ring-2 ring-primary-500/20"
+                      >
+                        {exp.company.split(' ').map((w) => w[0]).join('').slice(0, 3)}
+                      </div>
+                    )}
                     <div className="flex-grow">
                       <h3 className="text-xl font-display font-bold mb-1">{exp.role}</h3>
                       <p className="text-primary-600 dark:text-primary-400 font-semibold">{exp.company}</p>
